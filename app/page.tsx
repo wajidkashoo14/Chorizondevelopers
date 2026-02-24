@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, CSSProperties, ReactNode, ChangeEvent } from "react";
+import React, { useState, useEffect, CSSProperties, ReactNode, ReactElement, ChangeEvent } from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -55,7 +55,7 @@ interface FormState {
 // Global Styles
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GlobalStyles = (): JSX.Element => (
+const GlobalStyles = (): ReactElement => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500;600;700;900&display=swap');
 
@@ -164,7 +164,7 @@ const GlobalStyles = (): JSX.Element => (
 interface GoldLineProps {
   style?: CSSProperties;
 }
-const GoldLine = ({ style = {} }: GoldLineProps): JSX.Element => (
+const GoldLine = ({ style = {} }: GoldLineProps): ReactElement => (
   <div style={{ height: 1, background: "linear-gradient(90deg, transparent, var(--gold), transparent)", ...style }} />
 );
 
@@ -174,7 +174,7 @@ interface GoldBtnProps {
   outline?: boolean;
   style?: CSSProperties;
 }
-const GoldBtn = ({ children, onClick, outline = false, style = {} }: GoldBtnProps): JSX.Element => {
+const GoldBtn = ({ children, onClick, outline = false, style = {} }: GoldBtnProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
   const base: CSSProperties = {
     padding: "13px 34px",
@@ -199,7 +199,7 @@ const GoldBtn = ({ children, onClick, outline = false, style = {} }: GoldBtnProp
 };
 
 interface TagProps { children: ReactNode; }
-const Tag = ({ children }: TagProps): JSX.Element => (
+const Tag = ({ children }: TagProps): ReactElement => (
   <span style={{
     display: "inline-block", padding: "4px 14px",
     border: "1px solid var(--border)", color: "var(--gold)",
@@ -218,7 +218,7 @@ interface NavProps {
   active: PageName;
   setPage: (p: PageName) => void;
 }
-const Nav = ({ active, setPage }: NavProps): JSX.Element => {
+const Nav = ({ active, setPage }: NavProps): ReactElement => {
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 
@@ -305,7 +305,7 @@ interface NavLinkProps {
   active: boolean;
   onClick: () => void;
 }
-const NavLink = ({ label, active, onClick }: NavLinkProps): JSX.Element => {
+const NavLink = ({ label, active, onClick }: NavLinkProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
   return (
     <span onClick={onClick} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
@@ -328,7 +328,7 @@ interface StatCardProps {
   label: string;
   delay?: number;
 }
-const StatCard = ({ value, label, delay = 0 }: StatCardProps): JSX.Element => (
+const StatCard = ({ value, label, delay = 0 }: StatCardProps): ReactElement => (
   <div style={{ padding: "28px 32px", border: "1px solid var(--border)", animation: `counterUp 0.6s ease ${delay}s both` }}>
     <div style={{ fontFamily: "var(--ff-display)", fontSize: "clamp(2rem,4vw,3.2rem)", fontWeight: 300, color: "var(--gold)", lineHeight: 1 }}>{value}</div>
     <div style={{ marginTop: 6, fontSize: "0.75rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--muted)" }}>{label}</div>
@@ -336,7 +336,7 @@ const StatCard = ({ value, label, delay = 0 }: StatCardProps): JSX.Element => (
 );
 
 interface HomePageProps { setPage: (p: PageName) => void; }
-const HomePage = ({ setPage }: HomePageProps): JSX.Element => (
+const HomePage = ({ setPage }: HomePageProps): ReactElement => (
   <div>
     {/* Hero */}
     <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "130px 6% 80px", position: "relative", overflow: "hidden" }}>
@@ -430,7 +430,7 @@ const HomePage = ({ setPage }: HomePageProps): JSX.Element => (
 );
 
 interface ServiceTeaseCardProps { icon: string; title: string; desc: string; }
-const ServiceTeaseCard = ({ icon, title, desc }: ServiceTeaseCardProps): JSX.Element => {
+const ServiceTeaseCard = ({ icon, title, desc }: ServiceTeaseCardProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
   return (
     <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
@@ -444,7 +444,7 @@ const ServiceTeaseCard = ({ icon, title, desc }: ServiceTeaseCardProps): JSX.Ele
 };
 
 interface MarqueeProps { items: string[]; }
-const Marquee = ({ items }: MarqueeProps): JSX.Element => {
+const Marquee = ({ items }: MarqueeProps): ReactElement => {
   const doubled = [...items, ...items];
   return (
     <div style={{ display: "flex", gap: 60, animation: "marquee 28s linear infinite", width: "max-content" }}>
@@ -469,7 +469,7 @@ const SERVICES: ServiceData[] = [
 ];
 
 interface ServicesPageProps { setPage: (p: PageName) => void; }
-const ServicesPage = ({ setPage }: ServicesPageProps): JSX.Element => (
+const ServicesPage = ({ setPage }: ServicesPageProps): ReactElement => (
   <div style={{ paddingTop: 100 }}>
     <section style={{ padding: "80px 6% 60px" }}>
       <Tag>Services</Tag>
@@ -499,7 +499,7 @@ const ServicesPage = ({ setPage }: ServicesPageProps): JSX.Element => (
 );
 
 interface ServiceRowProps { service: ServiceData; }
-const ServiceRow = ({ service }: ServiceRowProps): JSX.Element => {
+const ServiceRow = ({ service }: ServiceRowProps): ReactElement => {
   const [open, setOpen] = useState<boolean>(false);
   return (
     <div style={{ borderBottom: "1px solid var(--border)" }}>
@@ -541,7 +541,7 @@ const PROJECTS: ProjectData[] = [
 ];
 
 interface WorkPageProps { setPage: (p: PageName) => void; }
-const WorkPage = ({ setPage }: WorkPageProps): JSX.Element => (
+const WorkPage = ({ setPage }: WorkPageProps): ReactElement => (
   <div style={{ paddingTop: 100 }}>
     <section style={{ padding: "80px 6% 60px" }}>
       <Tag>Our Work</Tag>
@@ -590,7 +590,7 @@ const WorkPage = ({ setPage }: WorkPageProps): JSX.Element => (
 );
 
 interface ProjectCardProps { project: ProjectData; }
-const ProjectCard = ({ project }: ProjectCardProps): JSX.Element => {
+const ProjectCard = ({ project }: ProjectCardProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
   return (
     <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
@@ -618,7 +618,7 @@ const TEAM: TeamMember[] = [
 ];
 
 interface AboutPageProps { setPage: (p: PageName) => void; }
-const AboutPage = ({ setPage }: AboutPageProps): JSX.Element => (
+const AboutPage = ({ setPage }: AboutPageProps): ReactElement => (
   <div style={{ paddingTop: 100 }}>
     <section style={{ padding: "80px 6% 100px" }}>
       <div className="about-grid">
@@ -721,7 +721,7 @@ const AboutPage = ({ setPage }: AboutPageProps): JSX.Element => (
 // Contact Page
 // ─────────────────────────────────────────────────────────────────────────────
 
-const ContactPage = (): JSX.Element => {
+const ContactPage = (): ReactElement => {
   const [form, setForm] = useState<FormState>({ name: "", email: "", company: "", service: "", budget: "", message: "" });
   const [sent, setSent] = useState<boolean>(false);
 
@@ -814,7 +814,7 @@ const ContactPage = (): JSX.Element => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface FooterProps { setPage: (p: PageName) => void; }
-const Footer = ({ setPage }: FooterProps): JSX.Element => {
+const Footer = ({ setPage }: FooterProps): ReactElement => {
   const cols: FooterColumn[] = [
     { title: "Services", links: ["Performance Marketing", "Brand Strategy", "SEO & Content", "Analytics & BI", "Social Media", "Web Design"] },
     { title: "Company", links: ["About", "Our Work", "Careers", "Press", "Contact"] },
@@ -854,7 +854,7 @@ const Footer = ({ setPage }: FooterProps): JSX.Element => {
 };
 
 interface FooterLinkProps { label: string; onClick?: () => void; }
-const FooterLink = ({ label, onClick }: FooterLinkProps): JSX.Element => {
+const FooterLink = ({ label, onClick }: FooterLinkProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
   return (
     <div onClick={onClick} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
@@ -868,7 +868,7 @@ const FooterLink = ({ label, onClick }: FooterLinkProps): JSX.Element => {
 // App Root
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function App(): JSX.Element {
+export default function App(): ReactElement {
   const [page, setPage] = useState<PageName>("Home");
 
   const goTo = (p: PageName): void => {
@@ -876,7 +876,7 @@ export default function App(): JSX.Element {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const pages: Record<PageName, JSX.Element> = {
+  const pages: Record<PageName, ReactElement> = {
     Home: <HomePage setPage={goTo} />,
     Services: <ServicesPage setPage={goTo} />,
     Work: <WorkPage setPage={goTo} />,

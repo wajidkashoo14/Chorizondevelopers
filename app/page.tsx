@@ -252,7 +252,7 @@ const Nav = ({ active, setPage }: NavProps): ReactElement => {
               fontSize: "0.8rem", fontWeight: 900, color: "var(--navy)", letterSpacing: "-0.02em",
             }}>NX</div>
             <div>
-              <div style={{ fontFamily: "var(--ff-display)", fontSize: "1.15rem", fontWeight: 600, letterSpacing: "0.06em", lineHeight: 1 }}>NEXUS</div>
+              <div style={{ fontFamily: "var(--ff-display)", fontSize: "1.15rem", fontWeight: 600, letterSpacing: "0.06em", lineHeight: 1 }}>Chorizon Developers</div>
               <div style={{ fontSize: "0.55rem", letterSpacing: "0.3em", color: "var(--gold)", textTransform: "uppercase" }}>Dubai · Global</div>
             </div>
           </div>
@@ -628,7 +628,7 @@ const AboutPage = ({ setPage }: AboutPageProps): ReactElement => (
             Born in Dubai.<br /><em style={{ color: "var(--gold)" }}>Built for the World.</em>
           </h1>
           <p style={{ marginTop: 28, color: "var(--muted)", lineHeight: 1.9, maxWidth: 480 }}>
-            Founded in 2018 by Khalid Al-Rashid, Nexus began as a performance marketing consultancy in Dubai&apos;s DIFC. Today, we are an 80-person full-service agency executing campaigns across 40 markets.
+            Founded in 2018 by Khalid Al-Rashid, Chorizon Developers began as a performance marketing consultancy in Dubai&apos;s DIFC. Today, we are an 80-person full-service agency executing campaigns across 40 markets.
           </p>
           <p style={{ marginTop: 20, color: "var(--muted)", lineHeight: 1.9, maxWidth: 480 }}>
             We are a team of strategists, creatives, technologists, and analysts united by one belief: that exceptional marketing changes the trajectory of businesses.
@@ -738,9 +738,9 @@ const ContactPage = (): ReactElement => {
   };
 
   const CONTACT_INFO: ContactInfo[] = [
-    { label: "Headquarters", val: "DIFC, Gate Avenue, Dubai, UAE" },
-    { label: "Email", val: "hello@nexusdubai.com" },
-    { label: "Phone", val: "+971 4 123 4567" },
+    { label: "Headquarters", val: "Barsha heights tcom, Dubai, UAE" },
+    { label: "Email", val: "Mailus@chorizondevelopers.com" },
+    { label: "Phone", val: "+971552389382" },
     { label: "Working Hours", val: "Sun–Thu 9am–6pm GST" },
   ];
 
@@ -818,14 +818,14 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
   const cols: FooterColumn[] = [
     { title: "Services", links: ["Performance Marketing", "Brand Strategy", "SEO & Content", "Analytics & BI", "Social Media", "Web Design"] },
     { title: "Company", links: ["About", "Our Work", "Careers", "Press", "Contact"] },
-    { title: "Connect", links: ["LinkedIn", "Instagram", "Twitter / X", "Behance", "hello@nexusdubai.com"] },
+    { title: "Connect", links: ["LinkedIn", "Instagram", "Twitter / X", "Behance", "Mailus@chorizondevelopers.com"] },
   ];
 
   return (
     <footer style={{ borderTop: "1px solid var(--border)", padding: "60px 6% 30px", marginTop: 40 }}>
       <div className="footer-grid">
         <div>
-          <div style={{ fontFamily: "var(--ff-display)", fontSize: "1.5rem", fontWeight: 400, marginBottom: 8 }}>NEXUS</div>
+          <div style={{ fontFamily: "var(--ff-display)", fontSize: "1.5rem", fontWeight: 400, marginBottom: 8 }}>Chorizon Developers</div>
           <div style={{ fontSize: "0.7rem", letterSpacing: "0.2em", color: "var(--gold)", textTransform: "uppercase", marginBottom: 16 }}>Dubai · Global</div>
           <p style={{ color: "var(--muted)", fontSize: "0.85rem", lineHeight: 1.8, maxWidth: 280 }}>
             A performance-driven digital marketing agency headquartered in Dubai, executing across 40+ global markets.
@@ -842,7 +842,7 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
       </div>
       <GoldLine />
       <div className="footer-bottom" style={{ paddingTop: 24, fontSize: "0.75rem", color: "var(--muted)" }}>
-        <span>© 2025 Nexus Digital Agency LLC. DIFC, Dubai, UAE. All rights reserved.</span>
+        <span>© 2025 Chorizon Developers Digital Agency LLC. DIFC, Dubai, UAE. All rights reserved.</span>
         <div style={{ display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "center" }}>
           <span style={{ cursor: "pointer" }}>Privacy Policy</span>
           <span style={{ cursor: "pointer" }}>Terms of Service</span>

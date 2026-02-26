@@ -1964,9 +1964,22 @@ const ContactPage = (): ReactElement => {
 // Footer
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Footer — paste this block into your dubai-marketing-app.tsx
+// Requires: React, useState, CSSProperties, ReactElement already imported,
+//           and PageName, FooterColumn, GoldLine already defined above.
+// ─────────────────────────────────────────────────────────────────────────────
+
+interface FooterColumn {
+  title: string;
+  links: string[];
+  hrefs: string[]; // same length as links; use "" for items with no URL
+}
+
 interface FooterProps {
   setPage: (p: PageName) => void;
 }
+
 const Footer = ({ setPage }: FooterProps): ReactElement => {
   const cols: FooterColumn[] = [
     {
@@ -1979,19 +1992,28 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
         "Social Media",
         "Web Design",
       ],
+      hrefs: ["", "", "", "", "", ""],
     },
     {
       title: "Company",
       links: ["About", "Our Work", "Careers", "Press", "Contact"],
+      hrefs: ["", "", "", "", ""],
     },
     {
       title: "Connect",
       links: [
-        "LinkedIn",
+        "Facebook",
         "Instagram",
         "Twitter / X",
         "Behance",
         "Mailus@chorizondevelopers.com",
+      ],
+      hrefs: [
+        "https://www.facebook.com/profile.php?id=61563246066426&mibextid=wwXIfr&rdid=46NsOgSf1wttLPwD&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1KShh5kqF3%2F%3Fmibextid%3DwwXIfr#",
+        "https://www.instagram.com/chorizondevelopers?igsh=ejh3aWozOXpybTVz&utm_source=qr",
+        "https://x.com/chorizondevelop?s=11",
+        "#",
+        "mailto:mailus@chorizondevelopers.com",
       ],
     },
   ];
@@ -2005,6 +2027,7 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
       }}
     >
       <div className="footer-grid">
+        {/* Brand column */}
         <div>
           <div
             style={{
@@ -2039,6 +2062,8 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
             Dubai, executing across 40+ global markets.
           </p>
         </div>
+
+        {/* Link columns */}
         {cols.map((col) => (
           <div key={col.title}>
             <div
@@ -2052,28 +2077,35 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
             >
               {col.title}
             </div>
-            {col.links.map((l) => (
-              <FooterLink
-                key={l}
-                label={l}
-                onClick={
-                  col.title === "Company"
-                    ? () => setPage(l as PageName)
-                    : undefined
-                }
-              />
-            ))}
+
+            {col.links.map((label, i) => {
+              const href: string = col.hrefs[i] ?? "";
+              return (
+                <FooterLink
+                  key={label}
+                  label={label}
+                  href={href}
+                  onNavigate={
+                    col.title === "Company"
+                      ? () => setPage(label as PageName)
+                      : undefined
+                  }
+                />
+              );
+            })}
           </div>
         ))}
       </div>
+
       <GoldLine />
+
       <div
         className="footer-bottom"
         style={{ paddingTop: 24, fontSize: "0.75rem", color: "var(--muted)" }}
       >
         <span>
-          © 2026 Chorizon Developers Digital Agency LLC. Barsha heights tcom, Dubai, UAE. All
-          rights reserved.
+          © 2026 Chorizon Developers Digital Agency LLC. Barsha Heights TCOM,
+          Dubai, UAE. All rights reserved.
         </span>
         <div
           style={{
@@ -2092,25 +2124,68 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
   );
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// FooterLink
+// ─────────────────────────────────────────────────────────────────────────────
+
 interface FooterLinkProps {
   label: string;
-  onClick?: () => void;
+  /** Full URL ("https://…") or mailto ("mailto:…") or "" for no link */
+  href: string;
+  /** Called instead of opening href when this is an internal nav item */
+  onNavigate?: () => void;
 }
-const FooterLink = ({ label, onClick }: FooterLinkProps): ReactElement => {
+
+const FooterLink = ({
+  label,
+  href,
+  onNavigate,
+}: FooterLinkProps): ReactElement => {
   const [hover, setHover] = useState<boolean>(false);
+
+  const sharedStyle: CSSProperties = {
+    display: "block",
+    fontSize: "0.85rem",
+    marginBottom: 10,
+    cursor: "pointer",
+    transition: "color 0.2s",
+    textDecoration: "none",
+    color: hover ? "var(--white)" : "var(--muted)",
+  };
+
+  const hoverProps = {
+    onMouseEnter: () => setHover(true),
+    onMouseLeave: () => setHover(false),
+  };
+
+  // Internal navigation (Company column)
+  if (onNavigate) {
+    return (
+      <div onClick={onNavigate} style={sharedStyle} {...hoverProps}>
+        {label}
+      </div>
+    );
+  }
+
+  // External link or mailto
+  if (href !== "") {
+    const isMailto: boolean = href.startsWith("mailto:");
+    return (
+      <a
+        href={href}
+        target={isMailto ? undefined : "_blank"}
+        rel={isMailto ? undefined : "noopener noreferrer"}
+        style={sharedStyle}
+        {...hoverProps}
+      >
+        {label}
+      </a>
+    );
+  }
+
+  // Plain text (no link, no nav)
   return (
-    <div
-      onClick={onClick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        color: hover ? "var(--white)" : "var(--muted)",
-        fontSize: "0.85rem",
-        marginBottom: 10,
-        cursor: "pointer",
-        transition: "color 0.2s",
-      }}
-    >
+    <div style={{ ...sharedStyle, cursor: "default" }} {...hoverProps}>
       {label}
     </div>
   );

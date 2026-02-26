@@ -1992,12 +1992,12 @@ const Footer = ({ setPage }: FooterProps): ReactElement => {
         "Social Media",
         "Web Design",
       ],
-      hrefs: ["", "", "", "", "", ""],
+      hrefs: ["/", "/", "/", "/", "/", "/"],
     },
     {
       title: "Company",
       links: ["About", "Our Work", "Careers", "Press", "Contact"],
-      hrefs: ["", "", "", "", ""],
+      hrefs: ["#about", "/", "/", "/", "/"],
     },
     {
       title: "Connect",

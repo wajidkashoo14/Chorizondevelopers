@@ -1400,7 +1400,7 @@ const ProjectCard = ({ project }: ProjectCardProps): ReactElement => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TEAM: TeamMember[] = [
-  { name: "Khalid Al-Rashid", role: "Founder & CEO", origin: "Dubai" },
+  { name: "Hashim Bin Shafi", role: "Founder & CEO", origin: "Dubai" },
   {
     name: "Sofia Marchetti",
     role: "Chief Strategy Officer",
@@ -1445,7 +1445,7 @@ const AboutPage = ({ setPage }: AboutPageProps): ReactElement => (
               maxWidth: 480,
             }}
           >
-            Founded in 2018 by Khalid Al-Rashid, Chorizon Developers began as a
+            Founded in 2022 by Hashim Bin Shafi, Chorizon Developers began as a
             performance marketing consultancy in Dubai&apos;s DIFC. Today, we
             are an 80-person full-service agency executing campaigns across 40
             markets.
@@ -1545,7 +1545,7 @@ const AboutPage = ({ setPage }: AboutPageProps): ReactElement => (
               </div>
               <div>
                 <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>
-                  Khalid Al-Rashid
+                  Hashim Bin Shafi
                 </div>
                 <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
                   Founder & CEO

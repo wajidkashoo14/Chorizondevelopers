@@ -562,7 +562,7 @@ const HomePage = ({ setPage }: HomePageProps): ReactElement => (
       />
 
       <div style={{ position: "relative", maxWidth: 780, width: "100%" }}>
-        <Tag>Est. 2018 · Dubai, UAE</Tag>
+        <Tag>Est. 2022 · Dubai, UAE</Tag>
         <h1
           style={{
             fontFamily: "var(--ff-display)",
@@ -1473,7 +1473,7 @@ const AboutPage = ({ setPage }: AboutPageProps): ReactElement => (
             {(
               [
                 ["80+", "Team Members"],
-                ["2018", "Founded"],
+                ["2022", "Founded"],
                 ["6", "Years of Excellence"],
               ] as [string, string][]
             ).map(([v, l]) => (
